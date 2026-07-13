@@ -7,11 +7,20 @@ raw_passwords = pass_file.readlines()
 pass_file.close()
 
 Passwords = []
-for list in raw_passwords:
-      clean_line = list.strip()
+for password in raw_passwords:
+      clean_line = password.strip()
       Passwords.append(clean_line)
-print(f"Passfile loaded {Passwords}")
+print(f"following passwords were loaded {Passwords}")
 
-running = subprocess.run(password_checker.py)
-
+for password in Passwords:
+    running = subprocess.run(
+    ["python3", "level4.py"],
+    input = password,
+    capture_output = True,
+    text = True
+    )
+    print(f"trying" , password)
+    if "Welcome" in running.stdout:
+        print(f"Found it", password)
+     
 
