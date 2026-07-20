@@ -1,0 +1,9 @@
+# ignore everything by default
+*
+
+# allow the PW crack 5 folder and its contents
+!PW crack 5/
+!PW crack 5/**
+
+# allow this file to be tracked
+!.gitignore
